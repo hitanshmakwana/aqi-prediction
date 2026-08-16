@@ -112,4 +112,6 @@ Place `city_day.csv` in `data/raw/` before running.
 ---
 
 ## Live Deployment
-Deployed on Streamlit Community Cloud — link pending after public GitHub push.
+🔗 **https://aqi-prediction-b2s2vczff5ojfdxzxzr5ac.streamlit.app/**
+
+Deployed on Streamlit Community Cloud — no setup required, open in browser.
