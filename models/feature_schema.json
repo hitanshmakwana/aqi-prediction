@@ -1,0 +1,42 @@
+{
+    "columns": [
+        "City",
+        "PM2.5",
+        "AQI",
+        "AQI_lag_1",
+        "AQI_lag_2",
+        "AQI_lag_7",
+        "PM2.5_lag_1",
+        "AQI_roll_mean_3",
+        "AQI_roll_std_3",
+        "AQI_roll_mean_7",
+        "AQI_roll_std_7",
+        "Month",
+        "DayOfWeek",
+        "month_sin",
+        "month_cos",
+        "dayofweek_sin",
+        "dayofweek_cos",
+        "Season"
+    ],
+    "dtypes": {
+        "City": "str",
+        "PM2.5": "float64",
+        "AQI": "float64",
+        "AQI_lag_1": "float64",
+        "AQI_lag_2": "float64",
+        "AQI_lag_7": "float64",
+        "PM2.5_lag_1": "float64",
+        "AQI_roll_mean_3": "float64",
+        "AQI_roll_std_3": "float64",
+        "AQI_roll_mean_7": "float64",
+        "AQI_roll_std_7": "float64",
+        "Month": "int64",
+        "DayOfWeek": "int64",
+        "month_sin": "float64",
+        "month_cos": "float64",
+        "dayofweek_sin": "float64",
+        "dayofweek_cos": "float64",
+        "Season": "str"
+    }
+}
