@@ -1,29 +1,35 @@
 import json
+import os
 import joblib
 import pandas as pd
 import shap
 import matplotlib.pyplot as plt
-import os
+
+# Resolve all paths relative to the repo root, regardless of where the
+# script is invoked from (local, Streamlit Cloud, etc.)
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def load_model():
-    return joblib.load("models/final_pipeline.joblib")
+    return joblib.load(os.path.join(REPO_ROOT, "models", "final_pipeline.joblib"))
 
 
 def load_schema():
-    with open("models/feature_schema.json", "r") as f:
+    with open(os.path.join(REPO_ROOT, "models", "feature_schema.json"), "r") as f:
         return json.load(f)
 
 
 def load_data():
-    df = pd.read_csv("data/processed/features.csv")
+    path = os.path.join(REPO_ROOT, "data", "processed", "features.csv")
+    df = pd.read_csv(path)
     df["Date"] = pd.to_datetime(df["Date"])
     return df
 
 
 def load_experiments_log():
-    if os.path.exists("experiments/experiments_log.csv"):
-        return pd.read_csv("experiments/experiments_log.csv")
+    path = os.path.join(REPO_ROOT, "experiments", "experiments_log.csv")
+    if os.path.exists(path):
+        return pd.read_csv(path)
     return pd.DataFrame()
 
 
@@ -31,17 +37,14 @@ def generate_shap_waterfall(pipeline, df_sample):
     preprocessor = pipeline.named_steps["preprocessor"]
     model = pipeline.named_steps["regressor"]
 
-    # Process the single sample
     X_transformed = preprocessor.transform(df_sample)
 
-    # Get feature names
     num_cols = preprocessor.transformers_[0][2]
     cat_cols = preprocessor.transformers_[1][1].get_feature_names_out(
         preprocessor.transformers_[1][2]
     )
     feature_names = list(num_cols) + list(cat_cols)
 
-    # Initialize SHAP explainer
     explainer = shap.TreeExplainer(model)
     shap_values = explainer(X_transformed)
     shap_values.feature_names = feature_names

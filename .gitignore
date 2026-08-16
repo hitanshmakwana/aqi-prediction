@@ -17,8 +17,7 @@ data/raw/
 # experiments/     <-- keep committed
 # models/*.json    <-- keep committed
 
-# Model binary artifacts (large, regenerate via src/train.py)
-models/*.joblib
+# Model binary artifacts
 
 # Jupyter checkpoints
 .ipynb_checkpoints/
