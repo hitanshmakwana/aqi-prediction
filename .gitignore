@@ -31,6 +31,9 @@ models/*.joblib
 .DS_Store
 Thumbs.db
 
+# Personal / resume docs (not for repo)
+Resume_Project_Context.md
+
 # IDE
 .vscode/
 .idea/
